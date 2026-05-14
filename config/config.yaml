@@ -1,0 +1,42 @@
+server:
+  name: exchange
+  port: 8080
+  mode: development
+  version: v0.1.0
+
+mysql:
+  dsn: "root:password@tcp(127.0.0.1:3306)/exchange?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 20
+  max_idle_conns: 10
+  conn_max_lifetime_seconds: 300
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+
+matching:
+  engine_type: orderbook
+  queue_size: 10000
+
+chains:
+  eth:
+    rpc_url: "https://eth-mainnet.g.alchemy.com/v2/your-key"
+    ws_url: "wss://eth-mainnet.g.alchemy.com/v2/your-key"
+    chain_id: 1
+    confirmations: 12
+  bsc:
+    rpc_url: "https://bsc-dataseed.binance.org"
+    ws_url: "wss://bsc-ws-node.nariox.org"
+    chain_id: 56
+    confirmations: 15
+  arbitrum:
+    rpc_url: "https://arb1.arbitrum.io/rpc"
+    ws_url: "wss://arb1.arbitrum.io/ws"
+    chain_id: 42161
+    confirmations: 12
+
+log:
+  level: debug
+  output: ""
+  format: console
